@@ -1,42 +1,42 @@
 import java.util.*;
 
 class Solution {
-
-    // 아래 -> 오른쪽 -> 대각선 반복 !
+    // 아래 -> 오른 -> 대각선 위
     static int[] dr = {1, 0, -1};
     static int[] dc = {0, 1, -1};
-    
     public int[] solution(int n) {
         int[] answer = new int[n*(n+1)/2];
+        
         int[][] board = new int[n][n];
         
-        int input = 1;
+        int num = 1;
+        int row = -1;
+        int col = 0;
         int dir = 0;
-        int moveCount = n;
-        int r = -1;
-        int c = 0;
         
-        // n번 꺾어 -> 그만큼 써클을 돌아
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < moveCount; j++) {
-                r = r + dr[dir];
-                c = c + dc[dir];
-                
-                board[r][c] = input;
-                input++;
+        for (int i = n; i > 0; i--) {
+            int d = dir % 3;
+        
+            for (int j = 0; j < i; j++) {
+                int nr = row + dr[d];
+                int nc = col + dc[d];
+                row = nr;
+                col = nc;
+                board[row][col] = num;
+                num++;
             }
-            moveCount--;
-            dir = (dir + 1) % 3; 
+            dir++;
         }
         
-        int index = 0; 
+        int count = 1;
+        int idx = 0;
+        
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (board[i][j] > 0) {
-                    answer[index] = board[i][j];
-                    index++;
-                }
+            for (int j = 0; j < count; j++) {
+                answer[idx] = board[i][j];
+                idx++;
             }
+            count++;
         }
         
         return answer;
